@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from .models import Article
 # Create your views here.
@@ -20,7 +21,7 @@ def article_search_view(request):
         "object": article_obj
     }
     return render(request, "articles/search.html", context=context)
-
+@login_required
 def article_create_view(request):
     # print(request.POST)
     context={}
